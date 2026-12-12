@@ -1,0 +1,14 @@
+langgraph>=1.0,<2
+langchain-core>=1.0,<2
+langchain-ollama>=1.0,<2
+pydantic>=2
+pyyaml
+pillow
+pygments
+docker
+piper-tts
+kokoro-onnx
+soundfile
+google-api-python-client
+google-auth-oauthlib
+pytest

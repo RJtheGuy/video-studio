@@ -1,0 +1,31 @@
+services:
+  studio:
+    build: .
+    image: video-studio:latest
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434   # your existing Ollama (qwen3:8b), unchanged
+      STUDIO_DEMO_IMAGE: video-studio-demo:latest
+    env_file: [{path: .env, required: false}]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./output:/app/output
+      - ./sources:/app/sources:ro
+      - ./config.yaml:/app/config.yaml:ro
+      - ./STYLE.md:/app/STYLE.md:ro
+      - ./secrets:/app/secrets
+      - ./voices:/voices
+      - /var/run/docker.sock:/var/run/docker.sock      # to start the demo sandbox containers
+    ports: ["127.0.0.1:8080:8080"]                     # only used by --auth (YouTube login)
+    stdin_open: true
+    tty: true
+
+  demo:                                                # built once; the studio starts copies of it
+    build: {context: ., dockerfile: Dockerfile.demo}
+    image: video-studio-demo:latest
+    profiles: [build-only]
+
+  voices:                                              # one-time: download Kokoro + write voice samples
+    image: video-studio:latest
+    entrypoint: ["python", "-m", "studio.voices", "--samples"]
+    volumes: ["./voices:/voices", "./output:/app/output"]
+    profiles: [setup]

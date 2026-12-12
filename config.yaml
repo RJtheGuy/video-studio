@@ -1,0 +1,39 @@
+# Your channel. Edit freely; no code changes needed.
+channel_name: "Rashid Builds AI"
+channel_about: "AI agents, local LLMs and data science explained with real code. Honest results, failures included."
+topics: ["langgraph tutorial", "ai agents python", "ollama local llm", "data science project"]
+sources_dir: sources            # put copies of your projects here (lab, crew, notebooks...)
+
+llm: ollama                     # ollama | scripted (no model: demo + tests)
+model: {name: qwen3:8b, host: "http://127.0.0.1:11434"}
+
+voice:
+  engine: kokoro                # kokoro (most natural, CPU) | piper (good, faster) | espeak (robotic) | silent
+  kokoro_voice: am_michael      # hear them all: docker compose --profile setup run --rm voices
+                                # am_ = US male, af_ = US female, bm_/bf_ = British
+  piper_voice: en_US-lessac-medium
+  piper_dir: /voices            # all voice files live here
+  speed: 1.0
+
+theme: {background: "#0F172A", panel: "#1E293B", text: "#F1F5F9", muted: "#94A3B8", accent: "#38BDF8"}
+captions: {burn: true}          # burned-in subtitles (most people watch muted)
+render: {parallel_scenes: 3}
+
+sandbox:                        # where terminal scenes are RUN and filmed
+  mode: docker
+  image: video-studio-demo:latest
+  memory: 1g
+  timeout_s: 60
+
+description_footer: |
+  Code: https://github.com/<your-user>/<repo>
+  Made with my own open-source video pipeline (LangGraph + Ollama). The narration voice is synthetic.
+
+upload:
+  mode: manual                  # manual = ready-to-upload package (UPLOAD_ME.md)
+                                # api    = upload via YouTube Data API. Until Google audits YOUR API
+                                #          project, API uploads are LOCKED PRIVATE - keep manual until then.
+  privacy: private              # private | unlisted | public (api mode)
+  publish_at: ""                # e.g. 2027-01-20T17:00:00Z to schedule (requires privacy: private)
+  category_id: "28"             # Science & Technology
+  upload_shorts: true
